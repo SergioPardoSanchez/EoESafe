@@ -1,14 +1,20 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <meta name="author" content="Sergio Pardo Sánchez" />
+    <meta name="theme-color" content="#1e1818" />
     <meta
       name="description"
       content="EoE Safe te ayuda a saber si puedes consumir un alimento según la dieta de eliminación de leche y trigo recomendada por la Asociación Española de Gastroenterología para la esofagitis eosinofílica."
     />
     <title>EoE Safe</title>
+    <link rel="icon" type="image/png" href="img/logo.png" />
+    <link rel="apple-touch-icon" href="img/logo.png" />
     <link rel="stylesheet" href="css/styles.css" />
     <link
       rel="stylesheet"
@@ -16,35 +22,154 @@
     />
   </head>
   <body>
-    <main class="container">
-      <h1>¿Puedo comer esto?</h1>
-      <form onsubmit="buscarIngrediente(event)">
-        <label for="busqueda" class="visually-hidden"
-          >Introduce los ingredientes:
-        </label>
-        <textarea
-          id="busqueda"
-          name="busqueda"
-          placeholder="Introduce uno o más ingredientes para saber si están permitidos o prohibidos en la dieta de eliminación de leche y trigo."
-          aria-label="Introduce uno o más ingredientes para saber si están permitidos o prohibidos en la dieta de eliminación de leche y trigo."
-        ></textarea>
-        <button type="submit">Buscar</button>
-      </form>
-    </main>
+    <div class="app-shell">
+      <!-- PANTALLA: BUSCAR -->
+      <section class="screen active" data-screen="search">
+        <div class="hero">
+          <img src="img/logo.png" alt="EoE Safe" class="hero-logo" />
+          <h1 class="visually-hidden">EoE Safe</h1>
+          <p class="hero-sub">¿Puedo comer esto?</p>
+        </div>
 
-    <section id="resultados" class="resultados" aria-live="polite">
-      <h2>Resultado de la búsqueda</h2>
-      <div class="columnas">
-        <article class="permitidos">
-          <h3><i class="fas fa-check-circle"></i> PERMITIDOS</h3>
+        <div class="search-area">
+          <label for="busqueda" class="visually-hidden"
+            >Introduce los ingredientes</label
+          >
+          <div class="search-box">
+            <i class="fas fa-search search-icon"></i>
+            <textarea
+              id="busqueda"
+              name="busqueda"
+              rows="1"
+              placeholder="Escribe ingredientes… (ej: leche, pan)"
+              aria-label="Introduce uno o más ingredientes"
+            ></textarea>
+            <button
+              type="button"
+              id="btnLimpiar"
+              class="btn-clear"
+              aria-label="Limpiar"
+            >
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <button type="button" id="btnBuscar" class="btn-primary">
+            <i class="fas fa-search"></i> Comprobar
+          </button>
+        </div>
+
+        <div class="quick-section">
+          <h2>Búsquedas frecuentes</h2>
+          <div class="quick-chips">
+            <button class="chip" data-query="leche">Leche</button>
+            <button class="chip" data-query="pan">Pan</button>
+            <button class="chip" data-query="jamón">Jamón</button>
+            <button class="chip" data-query="pollo">Pollo</button>
+            <button class="chip" data-query="arroz">Arroz</button>
+            <button class="chip" data-query="huevo">Huevo</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANTALLA: RESULTADOS -->
+      <section class="screen" data-screen="results">
+        <header class="results-header">
+          <h2>Resultado</h2>
+          <button
+            class="btn-icon"
+            id="btnNewSearch"
+            aria-label="Nueva búsqueda"
+            title="Nueva búsqueda"
+          >
+            <i class="fas fa-magnifying-glass"></i>
+          </button>
+        </header>
+        <span class="query-label" id="queryLabel"></span>
+
+        <div id="veredicto" class="veredicto veredicto-neutro"></div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="permitidos" role="tab">
+            <i class="fas fa-check"></i>
+            <span>Permitidos</span>
+            <span class="badge badge-vacio" id="badgePermitidos">0</span>
+          </button>
+          <button class="tab" data-tab="prohibidos" role="tab">
+            <i class="fas fa-ban"></i>
+            <span>Prohibidos</span>
+            <span class="badge badge-vacio" id="badgeProhibidos">0</span>
+          </button>
+        </div>
+
+        <div class="tab-panel active" id="panel-permitidos">
           <ul id="listaPermitidos"></ul>
-        </article>
-        <article class="prohibidos">
-          <h3><i class="fas fa-ban"></i> PROHIBIDOS</h3>
+        </div>
+        <div class="tab-panel" id="panel-prohibidos">
           <ul id="listaProhibidos"></ul>
-        </article>
-      </div>
-    </section>
+        </div>
+      </section>
+
+      <!-- PANTALLA: INFO -->
+      <section class="screen" data-screen="info">
+        <div class="hero">
+          <img
+            src="img/logo.png"
+            alt="EoE Safe"
+            class="hero-logo hero-logo-sm"
+          />
+          <h1>Acerca de</h1>
+        </div>
+        <div class="info-content">
+          <div class="info-card">
+            <i class="fas fa-shield-heart"></i>
+            <h3>¿Qué es EoE Safe?</h3>
+            <p>
+              Te ayuda a comprobar si los ingredientes de un alimento son aptos
+              según la dieta de eliminación de leche y trigo, recomendada para
+              la esofagitis eosinofílica.
+            </p>
+          </div>
+          <div class="info-card">
+            <i class="fas fa-list-check"></i>
+            <h3>Cómo se usa</h3>
+            <ol>
+              <li>Escribe los ingredientes separados por comas</li>
+              <li>Pulsa «Comprobar»</li>
+              <li>Consulta el veredicto y las listas detalladas</li>
+            </ol>
+          </div>
+          <div class="info-card">
+            <i class="fas fa-lightbulb"></i>
+            <h3>Consejo</h3>
+            <p>
+              Ante la duda, revisa la etiqueta del producto o pregunta por los
+              ingredientes. Esta aplicación es orientativa y no sustituye el
+              consejo médico.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- NAVEGACIÓN INFERIOR -->
+      <nav
+        class="bottom-nav"
+        role="navigation"
+        aria-label="Navegación principal"
+      >
+        <button class="nav-item active" data-screen="search">
+          <i class="fas fa-magnifying-glass"></i>
+          <span>Buscar</span>
+        </button>
+        <button class="nav-item" data-screen="results">
+          <i class="fas fa-clipboard-check"></i>
+          <span>Resultado</span>
+        </button>
+        <button class="nav-item" data-screen="info">
+          <i class="fas fa-circle-info"></i>
+          <span>Info</span>
+        </button>
+      </nav>
+    </div>
 
     <script src="js/data.js"></script>
     <script src="js/script.js"></script>
